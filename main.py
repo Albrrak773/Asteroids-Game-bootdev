@@ -15,13 +15,21 @@ def main():
 
     running = True
     while running:
+
+        # evnet handling
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         
+        # control
+        player.update(dt)
+        player.move(dt)
+        
+        # draw
         surf.fill(0)
         player.draw(surf)
-        
+
+                
 
         dt = clock.tick(60) / 1000
         pygame.display.flip() 
